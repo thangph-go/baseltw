@@ -1,5 +1,7 @@
 import { Table, Button, Modal, Popconfirm, Form, Input, InputNumber, message } from 'antd';
-import React, { useState } from 'react';
+import { PlusOutlined } from '@ant-design/icons';
+import type { ColumnsType } from 'antd/es/table';
+import { useState } from 'react';
 
 interface SanPham {
     id: number;
@@ -25,7 +27,7 @@ const QuanLySanPham = () => {
 
     const deleteSanPham = (id: number) => {
         setData(data.filter(item => item.id !== id));
-        message.success("Xoá sản phẩm thành công");
+        message.success('Xoá sản phẩm thành công');
     };
 
     const [searchText, setSearchText] = useState<string>('');
@@ -35,40 +37,43 @@ const QuanLySanPham = () => {
     );
 
     
-    const columns = [
+    const columns: ColumnsType<SanPham> = [
         {
             title: 'STT',
             key: 'id',
-            width: '60',
+            width: 60,
+            align: 'center',
             render: (text: any, record: any, index: number) => index + 1,
         },
         {
             title: 'Tên',
             dataIndex: 'name',
             key: 'name',
-            width: '100'
-
+            width: 300,
+            align: 'center',
         },
         {
             title: 'Giá',
             dataIndex: 'price',
             key: 'price',
-            width: '100'
+            width: 100,
+            align: 'center'
             
         },
         {
             title: 'Số lượng',
             dataIndex: 'quantity',
             key: 'quantity',
-            width: '100',
+            width: 100,
+            align: 'center'
             
         },
         {
             title: 'Thao tác',
-            width: '200',
+            width: 200,
+            align: 'center',
             render: (_: any, record: SanPham) => (
                 <div>
-                    <Button onClick={ () => setModalOpen(true)}>Thêm</Button>
                     
                     <Popconfirm
                         title="Bạn có chắc chắn muốn xoá sản phẩm này không?"
@@ -92,7 +97,7 @@ const QuanLySanPham = () => {
                 onOk={ () => {
                     form.validateFields().then(values => {
                         const newProduct = {
-                            id: data.length ? data[data.length - 1].id + 1 : 1,
+                            id: data.length + 1,
                             ...values,
                         };
 
@@ -135,8 +140,15 @@ const QuanLySanPham = () => {
                 placeholder="Tìm kiếm theo tên sản phẩm"
                 allowClear
                 onChange={(e) => setSearchText(e.target.value)}
-                style={{ width: 300, marginBottom: 16 }}
+                style={{ width: 300, marginBottom: 16, marginRight: 10}}
             />
+
+            <Button 
+                type='primary'
+                icon={<PlusOutlined />}
+                onClick={ () => setModalOpen(true)}
+                style={{ marginBottom: 16}}
+            >Thêm sản phẩm</Button>
 
             <Table
                 rowKey="id"
