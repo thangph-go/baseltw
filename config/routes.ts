@@ -49,6 +49,16 @@ export default [
 		name: 'Quan Ly San Pham',
 		component: './QuanLySanPham'
 	},
+	{
+		path: '/bai1',
+		name: 'Đoán Số Ngẫu Nhiên',
+		component: './DoanSoNgauNhien'
+	},
+	{
+		path: '/bai2',
+		name: 'Tiến Độ Học Tập',
+		component: './TienDoHocTap'
+	},
 
 	// DANH MUC HE THONG
 	// {
