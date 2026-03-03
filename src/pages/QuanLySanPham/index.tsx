@@ -2,6 +2,7 @@ import { Table, Button, Modal, Popconfirm, Form, Input, InputNumber, message } f
 import { PlusOutlined } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
 import { useState } from 'react';
+import rules from '@/utils/rules';
 
 interface SanPham {
     id: number;
@@ -10,13 +11,15 @@ interface SanPham {
     quantity: number;
 }
 
-
-const danhSachSanPham = [
-    { id: 1, name: 'Laptop Dell XPS 13', price: 25000000, quantity: 10 },
-    { id: 2, name: 'iPhone 15 Pro Max', price: 30000000, quantity: 15 },
-    { id: 3, name: 'Samsung Galaxy S24', price: 22000000, quantity: 20 },
-    { id: 4, name: 'iPad Air M2', price: 18000000, quantity: 12 },
-    { id: 5, name: 'MacBook Air M3', price: 28000000, quantity: 8 },
+const danhSachSanPham = [ 
+    { id: 1, name: 'Laptop Dell XPS 13', category: 'Laptop', price: 25000000, quantity: 15 }, 
+    { id: 2, name: 'iPhone 15 Pro Max', category: 'Điện thoại', price: 30000000, quantity: 8 }, 
+    { id: 3, name: 'Samsung Galaxy S24', category: 'Điện thoại', price: 22000000, quantity: 20 }, 
+    { id: 4, name: 'iPad Air M2', category: 'Máy tính bảng', price: 18000000, quantity: 5 }, 
+    { id: 5, name: 'MacBook Air M3', category: 'Laptop', price: 28000000, quantity: 12 }, 
+    { id: 6, name: 'AirPods Pro 2', category: 'Phụ kiện', price: 6000000, quantity: 0 }, 
+    { id: 7, name: 'Samsung Galaxy Tab S9', category: 'Máy tính bảng', price: 15000000, quantity: 7 }, 
+    { id: 8, name: 'Logitech MX Master 3', category: 'Phụ kiện', price: 2500000, quantity: 25 }, 
 ];
 
 const QuanLySanPham = () => {
@@ -36,6 +39,7 @@ const QuanLySanPham = () => {
         item.name.toLowerCase().includes(searchText.toLowerCase())
     );
 
+    const [isEditingProduct, setEditingProduct] = useState<SanPham | null>(null);
     
     const columns: ColumnsType<SanPham> = [
         {
@@ -53,6 +57,13 @@ const QuanLySanPham = () => {
             align: 'center',
         },
         {
+            title: 'Danh mục',
+            dataIndex: 'category',
+            key: 'category',
+            width: 200,
+            align: 'center'
+        },
+        {
             title: 'Giá',
             dataIndex: 'price',
             key: 'price',
@@ -68,13 +79,22 @@ const QuanLySanPham = () => {
             align: 'center'
             
         },
+        // {
+        //     title: 'Trạng thái',
+        //     render: 
+        // },
         {
             title: 'Thao tác',
             width: 200,
             align: 'center',
             render: (_: any, record: SanPham) => (
                 <div>
-                    
+                    <Button onClick={ () => {
+                        setEditingProduct(record);
+                        setModalOpen(true);
+                        form.setFieldsValue(record);
+                    }} >Sửa</Button>
+
                     <Popconfirm
                         title="Bạn có chắc chắn muốn xoá sản phẩm này không?"
                         onConfirm={ () => deleteSanPham(record.id)}
@@ -91,19 +111,36 @@ const QuanLySanPham = () => {
             <h1>Quản lý sản phẩm</h1>
 
             <Modal
-                title="Thêm sản phẩm"
+                title={isEditingProduct ? "Sửa sản phẩm" : "Thêm sản phẩm"}
                 visible={isModalOpen}
-                onCancel={ () => setModalOpen(false)}
+                onCancel={ () => {
+                    setEditingProduct(null);
+                    setModalOpen(false);
+                }}
+                okText={isEditingProduct ? "Cập nhật" : "Thêm"}
                 onOk={ () => {
                     form.validateFields().then(values => {
-                        const newProduct = {
-                            id: data.length + 1,
-                            ...values,
-                        };
+                        if(isEditingProduct) {
+                            setData(prev =>
+                                prev.map(item =>
+                                    item.id === isEditingProduct.id
+                                        ? { ...item, ...values }
+                                        : item
+                                )
+                            );
+                            message.success('Cập nhật sản phẩm thành công');
+                        } else {
+                            const newProduct = {
+                                id: data.length + 1,
+                                ...values,
+                            };
 
-                        setData([...data, newProduct]);
-                        message.success('Thêm sản phẩm thành công');
+                            setData([...data, newProduct]);
+                            message.success('Thêm sản phẩm thành công');
+                        }
+
                         form.resetFields();
+                        setEditingProduct(null);
                         setModalOpen(false);
                     });
                 }}
@@ -120,7 +157,10 @@ const QuanLySanPham = () => {
                     <Form.Item 
                         label="Giá"
                         name="price"
-                        rules={[{required: true, type: 'number', min: 1}]}
+                        rules={[
+                            ...rules.required,
+                            ...rules.number(10000, 0, false)
+                        ]}
                     >
                         <InputNumber/>
                     </Form.Item>
@@ -128,7 +168,10 @@ const QuanLySanPham = () => {
                     <Form.Item
                         label="Số lượng"
                         name="quantity"
-                        rules={[{ required: true, type: 'number', min: 1 }]}
+                        rules={[
+                            ...rules.required,
+                            ...rules.number(10000, 0, false)
+                        ]}
                     >
                         <InputNumber/>
                     </Form.Item>
