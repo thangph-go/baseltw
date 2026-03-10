@@ -59,6 +59,16 @@ export default [
 		name: 'Tiến Độ Học Tập',
 		component: './TienDoHocTap'
 	},
+	{
+		path: '/oantuti',
+		name: 'Oẳn tù tì',
+		component: './OanTuTi'
+	},
+	{
+		path: '/nganhangcauhoi',
+		name: 'Ngân Hàng Câu Hỏi',
+		component: './NganHangCauHoi'
+	},
 
 	// DANH MUC HE THONG
 	// {
