@@ -69,6 +69,11 @@ export default [
 		name: 'Ngân Hàng Câu Hỏi',
 		component: './NganHangCauHoi'
 	},
+	{
+		path: '/ungdungdatlichhen',
+		name: 'Ứng dụng đặt lịch hẹn',
+		component: './UngDungDatLichHen'
+	},
 
 	// DANH MUC HE THONG
 	// {
