@@ -74,6 +74,11 @@ export default [
 		name: 'Ứng dụng đặt lịch hẹn',
 		component: './UngDungDatLichHen'
 	},
+	{
+		path: '/vanbangtotnghiep',
+		name: 'Văn bằng tốt nghiệp',
+		component: './VanBangTotNghiep'
+	},
 
 	// DANH MUC HE THONG
 	// {
