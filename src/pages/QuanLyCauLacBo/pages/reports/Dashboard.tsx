@@ -18,7 +18,6 @@ const Dashboard: React.FC = () => {
   const approved = regs.filter(r => r.status === 'Approved').length;
   const rejected = regs.filter(r => r.status === 'Rejected').length;
 
-  // Dữ liệu cho Column chart — mỗi CLB có 3 dòng (Pending/Approved/Rejected)
   const chartData = clubs.flatMap(club => {
     const clubRegs = regs.filter(r => r.clubId === club.id);
     return [
@@ -32,10 +31,10 @@ const Dashboard: React.FC = () => {
     data: chartData,
     xField: 'club',
     yField: 'value',
-    seriesField: 'status',   // Group theo trạng thái
-    isGroup: true,           // Grouped column chart
+    seriesField: 'status',
+    isGroup: true,       
     columnStyle: { radius: [4, 4, 0, 0] },
-    color: ['#faad14', '#52c41a', '#ff4d4f'], // Pending, Approved, Rejected
+    color: ['#faad14', '#52c41a', '#ff4d4f'],
     label: {
       position: 'top' as const,
       style: { fontSize: 11 },
@@ -47,7 +46,6 @@ const Dashboard: React.FC = () => {
 
   return (
     <div>
-      {/* Thống kê tổng quan */}
       <Row gutter={16} style={{ marginBottom: 24 }}>
         <Col span={6}>
           <Card>
@@ -83,7 +81,6 @@ const Dashboard: React.FC = () => {
         </Col>
       </Row>
 
-      {/* Column Chart */}
       <Card title="Số đơn đăng ký theo từng CLB">
         {clubs.length === 0 ? (
           <div style={{ textAlign: 'center', padding: 40, color: '#999' }}>

@@ -1,7 +1,7 @@
 import { Registration, RegistrationStatus, ActionHistory } from '../types';
 import { storage, STORAGE_KEYS, generateId } from '../utils/localStorage';
 
-const ADMIN_NAME = 'Admin'; // Có thể lấy từ auth context
+const ADMIN_NAME = 'Admin';
 
 export const registrationService = {
   getAll: (): Registration[] => {
@@ -53,7 +53,7 @@ export const registrationService = {
     return updated.find(r => r.id === id)!;
   },
 
-  // Thay đổi status + ghi lịch sử
+  
   changeStatus: (
     ids: string[],
     status: RegistrationStatus,

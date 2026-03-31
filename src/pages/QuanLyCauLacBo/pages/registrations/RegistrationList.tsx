@@ -23,7 +23,6 @@ const RegistrationList: React.FC = () => {
   const [clubFilter, setClubFilter] = useState<string>('');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-  // Modals
   const [formVisible, setFormVisible] = useState(false);
   const [editingReg, setEditingReg] = useState<Registration | null>(null);
   const [historyReg, setHistoryReg] = useState<Registration | null>(null);
@@ -37,7 +36,6 @@ const RegistrationList: React.FC = () => {
   };
   useEffect(() => { load(); }, []);
 
-  // Filter
   const filtered = regs.filter(r => {
     const matchSearch = r.fullName.toLowerCase().includes(search.toLowerCase()) ||
       r.email.toLowerCase().includes(search.toLowerCase());
@@ -46,7 +44,6 @@ const RegistrationList: React.FC = () => {
     return matchSearch && matchStatus && matchClub;
   });
 
-  // Duyệt nhiều
   const handleApproveSelected = () => {
     Modal.confirm({
       title: `Duyệt ${selectedIds.length} đơn đã chọn?`,
@@ -59,7 +56,6 @@ const RegistrationList: React.FC = () => {
     });
   };
 
-  // Từ chối nhiều — mở modal nhập lý do
   const handleRejectSelected = (ids: string[]) => {
     setRejectTargetIds(ids);
     setRejectNote('');
@@ -154,7 +150,6 @@ const RegistrationList: React.FC = () => {
 
   return (
     <div>
-      {/* Bulk actions */}
       {selectedIds.length > 0 && (
         <Space style={{ marginBottom: 12, padding: '8px 12px', background: '#e6f7ff', borderRadius: 6 }}>
           <span>Đã chọn <b>{selectedIds.length}</b> đơn</span>
@@ -168,7 +163,6 @@ const RegistrationList: React.FC = () => {
         </Space>
       )}
 
-      {/* Filters */}
       <Space style={{ marginBottom: 16 }}>
         <Input.Search placeholder="Tìm tên, email..."
           value={search} onChange={e => setSearch(e.target.value)} style={{ width: 250 }} />
@@ -189,7 +183,6 @@ const RegistrationList: React.FC = () => {
 
       <Table rowKey="id" columns={columns} dataSource={filtered} pagination={{ pageSize: 10 }} />
 
-      {/* Form thêm/sửa */}
       <RegistrationForm
         visible={formVisible}
         registration={editingReg}
@@ -198,7 +191,6 @@ const RegistrationList: React.FC = () => {
         onSuccess={() => { setFormVisible(false); load(); }}
       />
 
-      {/* Modal từ chối — bắt buộc nhập lý do */}
       <Modal
         title="Lý do từ chối"
         visible={rejectModalVisible}
@@ -221,7 +213,6 @@ const RegistrationList: React.FC = () => {
         </Form.Item>
       </Modal>
 
-      {/* Modal lịch sử */}
       {historyReg && (
         <HistoryModal
           registration={historyReg}

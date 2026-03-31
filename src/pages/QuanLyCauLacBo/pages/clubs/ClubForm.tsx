@@ -65,7 +65,6 @@ const ClubForm: React.FC<Props> = ({ visible, club, onClose, onSuccess }) => {
           <Input />
         </Form.Item>
 
-        {/* ✅ Sửa lỗi lồng Form.Item 2 lần, dùng TextArea thay ReactQuill */}
         <Form.Item name="description" label="Mô tả (HTML)">
           <Input.TextArea
             rows={4}

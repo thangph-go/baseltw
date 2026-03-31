@@ -1,17 +1,15 @@
-// ===== CLUB =====
 export interface Club {
   id: string;
-  avatar: string;           // URL ảnh đại diện
+  avatar: string;          
   name: string;
-  foundedDate: string;      // ISO string
-  description: string;      // HTML content
-  president: string;        // Chủ nhiệm CLB
-  isActive: boolean;        // Hoạt động: true/false
+  foundedDate: string;   
+  description: string;    
+  president: string;   
+  isActive: boolean;      
   createdAt: string;
   updatedAt: string;
 }
 
-// ===== REGISTRATION =====
 export type RegistrationStatus = 'Pending' | 'Approved' | 'Rejected';
 export type Gender = 'Male' | 'Female' | 'Other';
 
@@ -22,21 +20,20 @@ export interface Registration {
   phone: string;
   gender: Gender;
   address: string;
-  skills: string;           // Sở trường
+  skills: string;    
   clubId: string;
-  reason: string;           // Lý do đăng ký
+  reason: string;        
   status: RegistrationStatus;
-  rejectNote: string;       // Lý do từ chối
-  history: ActionHistory[]; // Lịch sử thao tác
+  rejectNote: string;     
+  history: ActionHistory[]; 
   createdAt: string;
   updatedAt: string;
 }
 
-// ===== HISTORY =====
 export interface ActionHistory {
   id: string;
   action: 'Approved' | 'Rejected' | 'Pending' | 'Updated' | 'Created';
-  performedBy: string;      // Tên admin thực hiện
-  performedAt: string;      // ISO datetime
-  note: string;             // Ghi chú (lý do từ chối...)
+  performedBy: string;    
+  performedAt: string;    
+  note: string;          
 }

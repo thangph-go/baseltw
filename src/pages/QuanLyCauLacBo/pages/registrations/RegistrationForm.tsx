@@ -141,7 +141,6 @@ const RegistrationForm: React.FC<Props> = ({
           />
         </Form.Item>
 
-        {/* Chỉ hiển thị khi chỉnh sửa */}
         {registration && (
           <Form.Item name="rejectNote" label="Ghi chú (lý do từ chối)">
             <Input.TextArea rows={2} placeholder="Ghi chú nếu có..." />

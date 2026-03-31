@@ -118,7 +118,6 @@ const ClubList: React.FC = () => {
         pagination={{ pageSize: 10 }}
       />
 
-      {/* Form thêm/sửa */}
       <ClubForm
         visible={formVisible}
         club={editingClub}
@@ -126,7 +125,6 @@ const ClubList: React.FC = () => {
         onSuccess={() => { setFormVisible(false); loadClubs(); }}
       />
 
-      {/* Modal xem thành viên */}
       {selectedClub && (
         <Modal
           title={`Thành viên CLB: ${selectedClub.name}`}

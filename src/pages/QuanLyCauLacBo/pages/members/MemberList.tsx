@@ -73,7 +73,6 @@ const MemberList: React.FC = () => {
         pagination={{ pageSize: 10 }}
       />
 
-      {/* Modal chuyển CLB */}
       <Modal
         title={`Chuyển CLB cho ${selectedIds.length} thành viên`}
         visible={transferVisible}
