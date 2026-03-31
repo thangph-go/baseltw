@@ -79,6 +79,11 @@ export default [
 		name: 'Văn bằng tốt nghiệp',
 		component: './VanBangTotNghiep'
 	},
+	{
+		path: '/quanlycaulacbo',
+		name: 'Quản lý câu lạc bộ',
+		component: './QuanLyCauLacBo'
+	},
 
 	// DANH MUC HE THONG
 	// {
