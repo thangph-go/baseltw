@@ -84,6 +84,11 @@ export default [
 		name: 'Quản lý câu lạc bộ',
 		component: './QuanLyCauLacBo'
 	},
+	{
+		path: '/kehoachdulich',
+		name: 'Kế hoạch du lịch',
+		component: './KeHoachDuLich'
+	},
 
 	// DANH MUC HE THONG
 	// {
