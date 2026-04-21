@@ -94,6 +94,11 @@ export default [
 		name: 'Quản lý khoá học online',
 		component: './QuanLyKhoaHocOnline'
 	},
+	{
+		path: '/blogcanhan',
+		name: 'Blog Cá Nhân',
+		component: './BlogCaNhan'
+	},
 
 	// DANH MUC HE THONG
 	// {
