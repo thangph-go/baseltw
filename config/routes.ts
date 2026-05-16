@@ -99,6 +99,11 @@ export default [
 		name: 'Blog Cá Nhân',
 		component: './BlogCaNhan'
 	},
+	{
+		path: '/theodoicongviec',
+		name: 'Theo dõi công việc',
+		component: './TheoDoiCongViec'
+	},
 
 	// DANH MUC HE THONG
 	// {

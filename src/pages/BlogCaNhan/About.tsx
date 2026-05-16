@@ -7,8 +7,8 @@ import {
   UserOutlined,
   MailOutlined
 } from '@ant-design/icons';
-import { IAuthor } from '../types';
-import { getAuthor } from '../utils/storage';
+import { IAuthor } from './types';
+import { getAuthor } from './utils/storage';
 
 const { Title, Paragraph, Text } = Typography;
 
