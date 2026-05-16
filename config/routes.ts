@@ -99,6 +99,11 @@ export default [
 		name: 'Blog Cá Nhân',
 		component: './BlogCaNhan'
 	},
+	{
+		path: '/ungdungtheduc',
+		name: 'Thể dục sức khỏe',
+		component: './UngDungTheDuc',
+	},
 
 	// DANH MUC HE THONG
 	// {
